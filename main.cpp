@@ -41,6 +41,10 @@ int main()
 			PlayerHP -= (int)((MonsterAttack * MonserPecent)* 0.7);
 		}
 		break;
+		case 3:
+			MonsterHP = 0;
+			PlayerHP = 0;
+			break;
 		default:
 			cout << "잘못된 입력" << endl;
 			break;
@@ -54,8 +58,11 @@ int main()
 	PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
 	MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
 
-
-	if (PlayerHP > 0)
+	if (PlayerHP == 0 && MonsterHP == 0)
+	{
+		cout << "Draw" << endl;
+	}
+	else if (PlayerHP > 0)
 	{
 		cout << "Player Win" << endl;
 	}
